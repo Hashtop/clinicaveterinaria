@@ -499,7 +499,7 @@ int salvarDados(Animal *animaisClinica, int *qtdAnimais) {
     printf("SALVAR DADOS DE ANIMAIS (DIGITE 'q' PARA CANCELAR)\n\n");
 
     char nomeArquivo[TAM_NOME_ARQUIVO];
-    if (!incluirNome(nomeArquivo, "do arquivo")) return 0;
+    if (!incluirNome(nomeArquivo, "do arquivo de banco de dados\n(ou o caminho completo dele)")) return 0;
 
     FILE *arquivo;
     if ((arquivo = fopen(nomeArquivo, "wb")) == NULL) {
@@ -512,6 +512,7 @@ int salvarDados(Animal *animaisClinica, int *qtdAnimais) {
 
     fclose(arquivo);
 
+    printf("\nBanco de dados salvo com sucesso!\n\n");
     return 1;
 }
 
@@ -519,12 +520,12 @@ Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais) {
     printf("CARREGAR DADOS DE ANIMAIS (DIGITE 'q' PARA CANCELAR)\n\n");
 
     char nomeArquivo[TAM_NOME_ARQUIVO];
-    if (!incluirNome(nomeArquivo, "do arquivo")) return animaisClinica;
+    if (!incluirNome(nomeArquivo, "do arquivo de banco de dados\n(ou o caminho completo dele)")) return animaisClinica;
 
     FILE *arquivo;
     if ((arquivo = fopen(nomeArquivo, "rb")) == NULL) {
         printf("\nERRO: arquivo não pôde ser lido.\n\n");
-        return 0;
+        return animaisClinica;
     }
 
     fread(qtdAnimais, sizeof(int), 1, arquivo);
@@ -536,6 +537,7 @@ Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais) {
 
     fclose(arquivo);
 
+    printf("\nBanco de dados carregado com sucesso!\n\n");
     return animaisClinica;
 }
 

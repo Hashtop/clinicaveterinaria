@@ -29,6 +29,8 @@ Para compilar é necessário ter o `gcc` instalado, abrir o terminal na mesma pa
 ## Como rodar
 Abrindo o terminal na mesma pasta do binário compilado ou baixado, use o comando  `./trab2`.
 
+Há também a possibilidade de rodá-lo no modo de depuração (para tentar detectar erros manualmente), para isso use o comando `./trab2 debug`.
+
 #### FUNCIONAMENTO ESPERADO
 Se tudo deu certo, o menu deve aparecer da seguinte forma:
 ![alt text](README/image.png)

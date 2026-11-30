@@ -474,6 +474,8 @@ int alterarAnimal(Animal *animaisClinica, int *qtdAnimais) {
     else {
         clear();
         printf("NÃO FOI POSSÍVEL ALTERAR. ITEM NÃO ENCONTRADO.\n\n");
+
+        return 0;
     }
 }
 

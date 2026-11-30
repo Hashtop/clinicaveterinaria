@@ -52,8 +52,8 @@ void pesquisarAnimal(Animal *animaisClinica, int *qtdAnimais);
 int alterarAnimal(Animal *animaisClinica, int *qtdAnimais);
 void listarAnimais(Animal *animaisClinica, int *qtdAnimais);
 
-int salvarDados(Animal *animaisClinica, int *qtdAnimais);
-Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais);
+int salvarDados(Animal *animaisClinica, int *qtdAnimais, int *salvou);
+Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais, int *salvou);
 
 void imprimirAnimal(Animal animal);
     void imprimirEspecie(int especie);

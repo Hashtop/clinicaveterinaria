@@ -495,7 +495,7 @@ void listarAnimais(Animal *animaisClinica, int *qtdAnimais) {
     }
 }
 
-int salvarDados(Animal *animaisClinica, int *qtdAnimais) {
+int salvarDados(Animal *animaisClinica, int *qtdAnimais, int *salvou) {
     printf("SALVAR DADOS DE ANIMAIS (DIGITE 'q' PARA CANCELAR)\n\n");
 
     char nomeArquivo[TAM_NOME_ARQUIVO];
@@ -513,10 +513,12 @@ int salvarDados(Animal *animaisClinica, int *qtdAnimais) {
     fclose(arquivo);
 
     printf("\nBanco de dados salvo com sucesso!\n\n");
+    
+    *salvou = 1;
     return 1;
 }
 
-Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais) {
+Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais, int *salvou) {
     printf("CARREGAR DADOS DE ANIMAIS (DIGITE 'q' PARA CANCELAR)\n\n");
 
     char nomeArquivo[TAM_NOME_ARQUIVO];
@@ -538,6 +540,8 @@ Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais) {
     fclose(arquivo);
 
     printf("\nBanco de dados carregado com sucesso!\n\n");
+
+    *salvou = 1;
     return animaisClinica;
 }
 

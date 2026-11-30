@@ -128,7 +128,7 @@ int main(int argc, char **argv)
             
             // Salvar
             case 8:
-                if (salvarDados(animaisClinica, &qtdAnimais)) salvou = 1; 
+                salvarDados(animaisClinica, &qtdAnimais, &salvou); 
                 
                 printf("Aperte ENTER para retornar ao menu."); getchar();
 
@@ -136,11 +136,7 @@ int main(int argc, char **argv)
             
             // Carregar
             case 9:
-                Animal *enderecoAnterior = animaisClinica;
-
-                animaisClinica = carregarDados(animaisClinica, &qtdAnimais);
-
-                if (enderecoAnterior != animaisClinica) salvou = 1;
+                animaisClinica = carregarDados(animaisClinica, &qtdAnimais, &salvou);
                 
                 printf("Aperte ENTER para retornar ao menu."); getchar();
 

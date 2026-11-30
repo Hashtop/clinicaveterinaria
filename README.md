@@ -4,7 +4,7 @@ Um programa para lidar com os cadastros de animais de uma clínica veterinária 
 [![CodeFactor](https://www.codefactor.io/repository/github/hashtop/clinicaveterinaria/badge)](https://www.codefactor.io/repository/github/hashtop/clinicaveterinaria)
 
 ## Implementação
-Implementado, inicialmente, para funcionar apenas na memória RAM (sem gravação estática), mas com toda a estrutura (vetor principal e quantidade de elementos) gravável com facilidade em arquivos binários.
+Implementado para funcionar com toda a estrutura (vetor principal e quantidade de elementos) gravável com facilidade em arquivos binários.
 
 O sistema possui as seguintes funcionalidades:
 - Inclusão de animal
@@ -30,8 +30,13 @@ Para compilar é necessário ter o `gcc` instalado, abrir o terminal na mesma pa
 Abrindo o terminal na mesma pasta do binário compilado ou baixado, use o comando  `./trab2`.
 
 #### FUNCIONAMENTO ESPERADO
+Se tudo deu certo, o menu deve aparecer da seguinte forma:
 ![alt text](README/image.png)
+
+Todas as funcionalidades foram desenhadas para serem o mais intuitivas possível, então não deve haver muitos problemas no uso.
+
+A principal questão a se considerar é que ao salvar e carregar, deve-se garantir que está direcionando o programa ao mesmo lugar. Também são permitidos caminhos relativos do tipo `banco1.save` ao invés de `C:\Users\Usuário\Área de Trabalho\banco1.save` (desde que o executável `trab2` esteja na mesma pasta do arquivo `banco1.save`).
 
 ## Possíveis melhorias
 - Gravação dos animais em lista encadeada (diminui a realocação e cópia de partes significativas da memória).
-- Sistema de gravação estático (salvamento em arquivos binários, de preferência encriptados). 
+- Sistema de gravação encriptado.

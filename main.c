@@ -26,11 +26,15 @@ int debug;
 
 void imprimirMenu() {
     printf("REGISTRO CLÍNICA VETERINÁRIA V1.1\n\n");
+    
     printf("1 - Incluir um animal.\n");
     printf("2 - Pesquisar um animal.\n");
     printf("3 - Listar animais.\n");
     printf("4 - Alterar um animal.\n");
     printf("5 - Excluir um animal.\n\n");
+
+    printf("8 - Salvar banco de dados.\n");
+    printf("9 - Carregar banco de dados.\n\n");
 
     printf("0 - SAIR.\n\n");
 
@@ -41,6 +45,8 @@ int main(int argc, char **argv)
 {
     if (argc > 1) if (strcmp(argv[1], "debug") == 0) debug = 1;
 
+    int salvou = 1;
+
     Animal *animaisClinica = NULL;
     int qtdAnimais = 0;
     
@@ -50,7 +56,7 @@ int main(int argc, char **argv)
     while (respInt != 0) {
         clear();
         
-        if (debug) printf("FORA\nanimaisClinica: %p &qtd: %p *qtd: %d\n", animaisClinica, &qtdAnimais, qtdAnimais);
+        if (debug) printf("FORA\nanimaisClinica: %p &qtd: %p *qtd: %d salvou? %d\n", animaisClinica, &qtdAnimais, qtdAnimais, salvou);
         if (debug) printf("é digito 1: %d  é digito 2: %d   é digito 3: %d\n\n", isDigitCompleto("1234123"), isDigitCompleto("12313."), isDigitCompleto("12313\n"));
         
         // Imprime menu e lida com a resposta.
@@ -74,10 +80,13 @@ int main(int argc, char **argv)
         removerQuebraDeLinha(resp);
         respInt = atoi(resp);
 
+        int qtdAnterior = qtdAnimais;
         switch (respInt) {
             // Incluir
             case 1:
                 animaisClinica = incluirAnimal(animaisClinica, &qtdAnimais);
+
+                if (qtdAnterior != qtdAnimais) salvou = 0;
 
                 printf("Aperte ENTER para retornar ao menu."); getchar();
 
@@ -101,7 +110,7 @@ int main(int argc, char **argv)
 
             // Alterar
             case 4:
-                alterarAnimal(animaisClinica, &qtdAnimais);
+                if (alterarAnimal(animaisClinica, &qtdAnimais)) salvou = 0;
 
                 printf("Aperte ENTER para retornar ao menu."); getchar();
 
@@ -111,12 +120,42 @@ int main(int argc, char **argv)
             case 5:
                 animaisClinica = excluirAnimal(animaisClinica, &qtdAnimais);
 
+                if (qtdAnterior != qtdAnimais) salvou = 0;
+
                 printf("Aperte ENTER para retornar ao menu."); getchar();
+
+                break;
+            
+            // Salvar
+            case 8:
+                if (salvarDados(animaisClinica, &qtdAnimais)) salvou = 1;    
+
+                break;
+            
+            // Carregar
+            case 9:
+                Animal *enderecoAnterior = animaisClinica;
+
+                animaisClinica = carregarDados(animaisClinica, &qtdAnimais);
+
+                if (enderecoAnterior != animaisClinica) salvou = 1;
 
                 break;
 
             // Sair
             case 0:
+                if (!salvou) {
+                    printf("DESEJA MESMO SAIR SEM SALVAR? (S/N) ");
+
+                    char c = toupper(getc(stdin));
+                    while (c != 'S' && c != 'N') {
+                        printf("DESEJA MESMO SAIR SEM SALVAR? (S/N) ");
+                        c = toupper(getc(stdin));
+                    }
+                    if (c == 'N') respInt = -1;
+                    getchar();
+                }
+
                 break;
 
             default:

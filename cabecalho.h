@@ -22,6 +22,7 @@
 #endif
 
 #define TAM_NOME 100 + 1
+#define TAM_NOME_ARQUIVO 200 + 1
 
 extern int debug;
 
@@ -43,11 +44,16 @@ Animal *incluirAnimal(Animal *animaisClinica, int *qtdAnimais);
     int incluirPeso(float *peso);
     int incluirCodigo(Animal *animaisClinica, int pos);
     int existeDuplicata(Animal *animaisClinica, int *qtdAnimais, Animal animalAtual);
+
 Animal *excluirAnimal(Animal *animaisClinica, int *qtdAnimais);
     int encontrarPosicaoPorCodigo(Animal *animaisClinica, int *qtdAnimais, int codigo);
+
 void pesquisarAnimal(Animal *animaisClinica, int *qtdAnimais);
-void alterarAnimal(Animal *animaisClinica, int *qtdAnimais);
+int alterarAnimal(Animal *animaisClinica, int *qtdAnimais);
 void listarAnimais(Animal *animaisClinica, int *qtdAnimais);
+
+int salvarDados(Animal *animaisClinica, int *qtdAnimais);
+Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais);
 
 void imprimirAnimal(Animal animal);
     void imprimirEspecie(int especie);

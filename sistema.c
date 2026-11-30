@@ -369,15 +369,15 @@ void pesquisarAnimal(Animal *animaisClinica, int *qtdAnimais) {
 }
 
 // Modifica os valores de um certo animal selecionado no vetor.
-void alterarAnimal(Animal *animaisClinica, int *qtdAnimais) {
+int alterarAnimal(Animal *animaisClinica, int *qtdAnimais) {
     if (debug) printf("DENTRO\nAnimaisClinica: %p qtd: %p *qtd: %d\n\n", animaisClinica, qtdAnimais, *qtdAnimais);
     
     Animal cadastroAAlterar;
 
     printf("ALTERAÇÃO DE ANIMAL (INSIRA 'q' PARA CANCELAR)\n\n");
 
-    if (!incluirNome((char *) &cadastroAAlterar.nomeAnimal, "do animal")) return;
-    if (!incluirNome((char *) &cadastroAAlterar.nomeTutor, "do tutor")) return;
+    if (!incluirNome((char *) &cadastroAAlterar.nomeAnimal, "do animal")) return 0;
+    if (!incluirNome((char *) &cadastroAAlterar.nomeTutor, "do tutor")) return 0;
     
     clear();
     printf("REGISTROS SEMELHANTES\n\n");
@@ -401,7 +401,7 @@ void alterarAnimal(Animal *animaisClinica, int *qtdAnimais) {
             printf("Digite o código daquele que deseja alterar (ou q para cancelar): ");
             fgets(respCodigo, 40+1, stdin);
 
-            if (respCodigo[0] == 'q' || respCodigo[0] == 'Q') return;
+            if (respCodigo[0] == 'q' || respCodigo[0] == 'Q') return 0;
 
             if (!isDigitCompleto(respCodigo)) {
                 printf("\nERRO: código deve ser numérico. Tente novamente.\n\n");
@@ -457,7 +457,7 @@ void alterarAnimal(Animal *animaisClinica, int *qtdAnimais) {
             printf("Deseja mesmo salvar a alteração? (S/N) ");
             c = toupper(getc(stdin));
         }
-        if (c == 'N') return;
+        if (c == 'N') return 0;
 
         animaisClinica[posAlterar].especie = cadastroAAlterar.especie;
         strcpy(animaisClinica[posAlterar].nomeAnimal, cadastroAAlterar.nomeAnimal);
@@ -468,10 +468,14 @@ void alterarAnimal(Animal *animaisClinica, int *qtdAnimais) {
         clear();
         printf("ALTERAÇÃO SALVA NO NOVO REGISTRO\n");
         imprimirAnimal(animaisClinica[posAlterar]); printf("\n");
+
+        return 1;
     }
     else {
         clear();
         printf("NÃO FOI POSSÍVEL ALTERAR. ITEM NÃO ENCONTRADO.\n\n");
+
+        return 0;
     }
 }
 
@@ -489,6 +493,50 @@ void listarAnimais(Animal *animaisClinica, int *qtdAnimais) {
         imprimirAnimal(animaisClinica[i]);
         printf("\n");
     }
+}
+
+int salvarDados(Animal *animaisClinica, int *qtdAnimais) {
+    printf("SALVAR DADOS DE ANIMAIS (DIGITE 'q' PARA CANCELAR)\n\n");
+
+    char nomeArquivo[TAM_NOME_ARQUIVO];
+    if (!incluirNome(nomeArquivo, "do arquivo")) return 0;
+
+    FILE *arquivo;
+    if ((arquivo = fopen(nomeArquivo, "wb")) == NULL) {
+        printf("\nERRO: arquivo não pôde ser criado.\n\n");
+        return 0;
+    }
+
+    fwrite(qtdAnimais, sizeof(int), 1, arquivo);
+    fwrite(animaisClinica, sizeof(Animal), *qtdAnimais, arquivo);
+
+    fclose(arquivo);
+
+    return 1;
+}
+
+Animal *carregarDados(Animal *animaisClinica, int *qtdAnimais) {
+    printf("CARREGAR DADOS DE ANIMAIS (DIGITE 'q' PARA CANCELAR)\n\n");
+
+    char nomeArquivo[TAM_NOME_ARQUIVO];
+    if (!incluirNome(nomeArquivo, "do arquivo")) return animaisClinica;
+
+    FILE *arquivo;
+    if ((arquivo = fopen(nomeArquivo, "rb")) == NULL) {
+        printf("\nERRO: arquivo não pôde ser lido.\n\n");
+        return 0;
+    }
+
+    fread(qtdAnimais, sizeof(int), 1, arquivo);
+
+    if (animaisClinica == NULL) animaisClinica = malloc(sizeof(Animal) * *qtdAnimais);
+    else animaisClinica = realloc(animaisClinica, sizeof(Animal) * *qtdAnimais);
+    
+    fread(animaisClinica, sizeof(Animal), *qtdAnimais, arquivo);
+
+    fclose(arquivo);
+
+    return animaisClinica;
 }
 
 void imprimirEspecie(int especie) {
